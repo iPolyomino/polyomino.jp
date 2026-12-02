@@ -1,0 +1,39 @@
+.container {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: #000;
+  background: #fff;
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+}
+
+.container h1 {
+  display: inline-block;
+  margin: 0 20px 0 0;
+  padding-right: 23px;
+  border-right: 1px solid rgba(0, 0, 0, 0.3);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 48px;
+  vertical-align: middle;
+}
+
+.container h2 {
+  display: inline-block;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+@media (prefers-color-scheme: dark) {
+  .container {
+    color: #fff;
+    background: #000;
+  }
+
+  .container h1 {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}

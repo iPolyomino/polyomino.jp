@@ -1,5 +1,3 @@
-import type { InferGetStaticPropsType, NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 
 import NavigationBar from "@/components/NavigationBar";
@@ -7,33 +5,14 @@ import CenterrizedHorizontalGrid from "@/components/CenterrizedHorizontalGrid";
 import RawArticle from "@/components/RawArticle";
 import Footer from "@/components/Footer";
 
-import { getMarkdownFile } from "@/lib/api";
-import { markdownToHTML } from "@/lib/markdown";
+type Props = { aboutmeHTML: string; historyHTML: string; lifeHTML: string };
 
-type Props = InferGetStaticPropsType<typeof getStaticProps>;
-
-export const getStaticProps = async () => {
-  const html = ["abstract", "history", "life"]
-    .map((name) => getMarkdownFile(name))
-    .map((md) => markdownToHTML(md));
-  const [aboutmeHTML, historyHTML, lifeHTML] = await Promise.all(html);
-  return {
-    props: {
-      aboutmeHTML,
-      historyHTML,
-      lifeHTML,
-    },
-  };
-};
-
-const AboutMe: NextPage<Props> = ({ aboutmeHTML, historyHTML, lifeHTML }) => {
+const AboutMe = ({ aboutmeHTML, historyHTML, lifeHTML }: Props) => {
   return (
     <>
-      <Head>
-        <title>About</title>
-        <meta name="description" content="Hagi's portfolio website." />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>About</title>
+      <meta name="description" content="Hagi's portfolio website." />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={12}>

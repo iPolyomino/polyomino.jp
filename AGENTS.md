@@ -5,12 +5,12 @@
 ## 構成と実装方針
 
 - 個人ポートフォリオ、ブログ、Webツール、アプリのサポートページを公開するサイト。
-- TypeScript、Next.js Pages Router、React、MUIを使用する。依存関係は `package.json` と `package-lock.json` で管理し、npmを使う。
-- `pages/`: ページとルーティング。`components/`: UI。`lib/`: 共通処理。`contents/`: Markdown・JSONの本文。`public/`: 静的アセット。
+- TypeScript、React、MUI、Viteを使用する。依存関係は `package.json` と `package-lock.json` で管理し、npmを使う。
+- `pages/`: ページコンポーネント。`site/`: ルーティングと静的生成。`components/`: UI。`lib/`: 共通処理。`contents/`: Markdown・JSONの本文。`public/`: 静的アセット。
 - Markdownの読み込みは `lib/api.ts`、HTML変換は `lib/markdown.ts` を再利用する。ブログ本文は `contents/posts/` に置く。
 - UIは既存のMUIコンポーネントと構成に合わせる。記事本文や言語切り替えは `ContentsCard` を使い、白背景と余白を維持する。
-- `next.config.js` は `output: 'export'`、`trailingSlash: false`。新しい動的ページは静的生成に対応させる。サーバー実行が必要な機能を追加する前に、この構成との整合を確認する。
-- `.next/`、`out/`、`coverage/`、`*.tsbuildinfo` は生成物。ソースを修正し、生成物を直接編集しない。
+- `site/build.mjs` は Vite のビルドと React の HTML 生成を実行する。新しいページは `site/pages.tsx` と `site/pageData.ts` に登録し、末尾スラッシュなしの URL を維持する。サーバー実行が必要な機能を追加する前に、この構成との整合を確認する。
+- `out/`、`coverage/`、`*.tsbuildinfo` は生成物。ソースを修正し、生成物を直接編集しない。
 
 ## 開発・検証・公開
 
@@ -41,8 +41,8 @@ TRPG DICE の翻訳ページは対応する BCP 47 言語タグを使用する�
 
 - `lib/pageLanguage.ts`: サイト全体の言語判定。英語ページを明示し、その他は `ja` を既定値とする。
 - `lib/trpgDiceLanguages.ts`: TRPG DICE の対応言語、表示名、言語判定。
-- `pages/_document.tsx`: `__NEXT_DATA__.page` と `query.language` から、生成HTMLの `<html lang>` を設定する。
-- `pages/_app.tsx`: 同じ判定処理を使用し、クライアント側の画面遷移時にも `document.documentElement.lang` を更新する。
+- `site/pageData.ts`: ルートと必要に応じて言語タグを `getPageLanguage` に渡す。
+- `site/render.tsx`: 判定した言語を生成HTMLの `<html lang>` に設定する。
 
 新規ページは本文を確認し、英語のみなら `englishPages` にルートを追加する。
 動的ページの判定には `/blog/[id]` のようなルートパターンが渡る。
@@ -94,5 +94,5 @@ URLは `https://polyomino.jp` からの相対パス。
 
 言語ルールを変える際は `lib/pageLanguage.spec.ts` と `lib/trpgDiceLanguages.spec.ts` を更新する。
 TRPG DICEのURL・本文読み込み・言語リンクの検証は `components/TRPGPrivacyPage.test.tsx` にある。
-言語判定やDocumentを変更した場合は `out/**/*.html` の `<html lang>` も確認する。
-ブラウザで検証する場合は言語ページ間のクライアント遷移にも確認対象を広げる。
+言語判定や HTML 生成を変更した場合は `out/**/*.html` の `<html lang>` も確認する。
+ブラウザで検証する場合は言語リンクでのページ遷移にも確認対象を広げる。

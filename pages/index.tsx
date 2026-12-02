@@ -1,5 +1,3 @@
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 
@@ -15,17 +13,15 @@ import { default as aboutmeJson } from "@/contents/aboutme.json";
 import { default as articlesJson } from "@/contents/article.json";
 import { default as appendixJson } from "@/contents/appendix.json";
 
-const Home: NextPage = () => {
+const Home = () => {
   const { aboutme } = aboutmeJson;
   const { articles } = articlesJson;
   const { appendix } = appendixJson;
   return (
     <>
-      <Head>
-        <title>Hagi</title>
-        <meta name="description" content="Hagi's portfolio website." />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>Hagi</title>
+      <meta name="description" content="Hagi's portfolio website." />
+      <link rel="icon" href="/favicon.ico" />
       <h1 style={{ display: "none" }}>Hagi</h1>
       <NavigationBar />
       <CenterrizedHorizontalGrid>

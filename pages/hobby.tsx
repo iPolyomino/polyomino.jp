@@ -1,5 +1,3 @@
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 
 import NavigationBar from "@/components/NavigationBar";
@@ -7,14 +5,12 @@ import CenterrizedHorizontalGrid from "@/components/CenterrizedHorizontalGrid";
 import Ham from "@/components/Ham";
 import Footer from "@/components/Footer";
 
-const Hobby: NextPage = () => {
+const Hobby = () => {
   return (
     <>
-      <Head>
-        <title>Hobby</title>
-        <meta name="description" content="Hagi's portfolio website." />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>Hobby</title>
+      <meta name="description" content="Hagi's portfolio website." />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={12}>

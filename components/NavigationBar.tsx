@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Link from "next/link";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -78,9 +77,7 @@ const NavigationBar = () => {
         <AppBar component="nav" position="fixed" style={{ color: "white" }}>
           <Toolbar>
             <Typography variant="h5" sx={{ ml: 2, flexGrow: 1 }}>
-              <Link href="/" passHref>
-                polyomino.jp
-              </Link>
+              <a href="/">polyomino.jp</a>
             </Typography>
             <IconButton
               color="inherit"

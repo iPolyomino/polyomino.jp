@@ -1,5 +1,3 @@
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 
 import NavigationBar from "@/components/NavigationBar";
@@ -7,14 +5,12 @@ import CenterrizedHorizontalGrid from "@/components/CenterrizedHorizontalGrid";
 import Morse from "@/components/Morse";
 import Footer from "@/components/Footer";
 
-const Index: NextPage = () => {
+const Index = () => {
   return (
     <>
-      <Head>
-        <title>Morse code table</title>
-        <meta name="description" content="Morse code table" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>Morse code table</title>
+      <meta name="description" content="Morse code table" />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={12}>

@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
@@ -13,7 +11,7 @@ import CenterrizedHorizontalGrid from "@/components/CenterrizedHorizontalGrid";
 
 import { GraphSettings } from "@/types/GraphSettings";
 
-const DtnSimulator: NextPage = () => {
+const DtnSimulator = () => {
   const defaultSettings = { node: 20, agent: 10, range: 40 };
   const [node, setNode] = useState(defaultSettings.node);
   const [agent, setAgent] = useState(defaultSettings.agent);
@@ -30,11 +28,9 @@ const DtnSimulator: NextPage = () => {
 
   return (
     <>
-      <Head>
-        <title>DTN simulator</title>
-        <meta name="description" content="DTN simulator" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>DTN simulator</title>
+      <meta name="description" content="DTN simulator" />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={12}>

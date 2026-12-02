@@ -4,7 +4,6 @@ import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import Image from "next/image";
 
 import ContentsCard from "@/components/ContentsCard";
 
@@ -25,12 +24,18 @@ const Picture = ({ media }: { media: Media }) => {
     <CardMedia style={{ height: "min(300px, 50vw)", position: "relative" }}>
       <picture>
         {media.webp && <source srcSet={source(media.webp)} type="image/webp" />}
-        <Image
+        <img
           src={source(fallbackImage)}
           alt={media.alt}
-          fill
-          sizes="(max-width: 600px) 100vw, 600px"
-          style={{ objectFit: "cover" }}
+          loading="lazy"
+          decoding="async"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
         />
       </picture>
     </CardMedia>

@@ -1,9 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
-import TrpgDice, { getStaticProps } from "../pages/support/trpg-dice";
-import {
-  getStaticPaths,
-  getStaticProps as getLocalizedProps,
-} from "../pages/support/trpg-dice/[language]";
+import TrpgDice from "../pages/support/trpg-dice";
+import { getPageData, getPagePaths } from "../site/pageData";
 
 // Keep the real Markdown file loading; rendering Markdown is covered by the build.
 jest.mock("@/lib/markdown", () => ({
@@ -26,29 +23,31 @@ const localizedHeadings = [
 
 describe("TRPG DICE privacy pages", () => {
   it("serves only the English policy at the root URL", async () => {
-    const { props } = await getStaticProps();
+    const { data } = await getPageData("/support/trpg-dice");
+    if (data.page !== "/support/trpg-dice") throw new Error("Missing policy");
+    const { props } = data;
     expect(props.html).toMatch(/^# Privacy Policy\n/);
     expect(props.html.match(/^# /gm)).toHaveLength(1);
     expect(props.html).not.toContain("プライバシーポリシー");
   });
 
   it("generates exactly the supported localized routes without /en", async () => {
-    const result = await getStaticPaths();
-    expect(result.fallback).toBe(false);
-    expect(result.paths.map(({ params }) => params.language).sort()).toEqual(
-      localizedHeadings.map(([code]) => code).sort(),
+    const routes = (await getPagePaths()).filter((path) =>
+      path.startsWith("/support/trpg-dice/"),
+    );
+    expect(routes.sort()).toEqual(
+      localizedHeadings.map(([code]) => `/support/trpg-dice/${code}`).sort(),
     );
   });
 
   it.each(localizedHeadings)(
     "loads the actual %s policy",
     async (code, heading) => {
-      const result = await getLocalizedProps({ params: { language: code } });
-      expect(result).toHaveProperty("props.html");
-      if (result.props) {
-        expect(result.props.html).toMatch(new RegExp(`^# ${heading}\\n`));
-        expect(result.props.html).toContain("TRPG DICE");
-      }
+      const { data, lang } = await getPageData(`/support/trpg-dice/${code}`);
+      expect(lang).toBe(code);
+      if (data.page !== "/support/trpg-dice") throw new Error("Missing policy");
+      expect(data.props.html).toMatch(new RegExp(`^# ${heading}\\n`));
+      expect(data.props.html).toContain("TRPG DICE");
     },
   );
 
@@ -56,10 +55,8 @@ describe("TRPG DICE privacy pages", () => {
     "rejects an unsupported localized route: %s",
     async (language) => {
       await expect(
-        getLocalizedProps({ params: { language } }),
-      ).resolves.toEqual({
-        notFound: true,
-      });
+        getPageData(`/support/trpg-dice/${language}`),
+      ).resolves.toHaveProperty("data.page", "/404");
     },
   );
 

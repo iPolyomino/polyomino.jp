@@ -1,5 +1,3 @@
-import Head from "next/head";
-
 import LsnlIntro from "@/components/LsnlIntro";
 import LsnlParticles from "@/components/LsnlParticles";
 import laboratory from "@/contents/laboratory.json";
@@ -8,13 +6,11 @@ import styles from "@/styles/Lsnl.module.css";
 export default function LsnlPage() {
   return (
     <div className={styles.root}>
-      <Head>
-        <title>Large-Scale Networking Laboratory</title>
-        <meta
-          name="description"
-          content="Network Architecture Laboratory principles and words."
-        />
-      </Head>
+      <title>Large-Scale Networking Laboratory</title>
+      <meta
+        name="description"
+        content="Network Architecture Laboratory principles and words."
+      />
       <LsnlParticles />
       <section className={styles.intro}>
         <LsnlIntro />

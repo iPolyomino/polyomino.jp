@@ -1,5 +1,3 @@
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 
 import NavigationBar from "@/components/NavigationBar";
@@ -7,14 +5,12 @@ import CenterrizedHorizontalGrid from "@/components/CenterrizedHorizontalGrid";
 import Chronica from "@/components/Chronica";
 import Footer from "@/components/Footer";
 
-const ChronicaPage: NextPage = () => {
+const ChronicaPage = () => {
   return (
     <>
-      <Head>
-        <title>Chronica support</title>
-        <meta name="" content="Rhythmorse support" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>Chronica support</title>
+      <meta name="" content="Rhythmorse support" />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={12}>

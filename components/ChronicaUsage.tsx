@@ -1,7 +1,5 @@
 import ContentsCard from "@/components/ContentsCard";
 
-import Link from "next/link";
-
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -315,9 +313,9 @@ const ChronicaUsage = () => {
 
           <p>
             詳細は、
-            <Link href="https://polyomino.jp/support/chronica">
+            <a href="https://polyomino.jp/support/chronica">
               Chronicaのプライバシーポリシー
-            </Link>
+            </a>
             をご確認ください。
           </p>
         </section>

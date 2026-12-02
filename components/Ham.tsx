@@ -1,6 +1,3 @@
-import Link from "next/link";
-import Image from "next/image";
-
 import ContentsCard from "@/components/ContentsCard";
 
 const Ham = () => {
@@ -16,12 +13,13 @@ const Ham = () => {
       <ul>
         <li>FT1XD</li>
       </ul>
-      <Image
+      <img
         src="/images/ft1xd.jpg"
         width={1024}
         height={768}
         alt="FT1XD transceiver"
-        sizes="(max-width: 600px) 100vw, 400px"
+        loading="lazy"
+        decoding="async"
         style={{ width: "100%", maxWidth: 400, height: "auto" }}
       />
       <h3>Antenna</h3>
@@ -38,19 +36,19 @@ const Ham = () => {
         including those in your own call sign.
       </p>
       <p>
-        <Link href="https://play.google.com/store/apps/details?id=jp.polyomino.rhythmorse">
+        <a href="https://play.google.com/store/apps/details?id=jp.polyomino.rhythmorse">
           Google Play
-        </Link>
+        </a>
         {" / "}
-        <Link href="/support/rhythmorse">Privacy Policy</Link>
+        <a href="/support/rhythmorse">Privacy Policy</a>
       </p>
       <h3>Web tools</h3>
       <ul>
         <li>
-          <Link href="/morse">Morse code</Link>
+          <a href="/morse">Morse code</a>
         </li>
         <li>
-          <Link href="/morse/quiz">Morse code quiz</Link>
+          <a href="/morse/quiz">Morse code quiz</a>
         </li>
       </ul>
     </ContentsCard>

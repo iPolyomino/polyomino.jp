@@ -1,5 +1,3 @@
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 import NoSsr from "@mui/material/NoSsr";
 
@@ -7,14 +5,12 @@ import NavigationBar from "@/components/NavigationBar";
 import CenterrizedHorizontalGrid from "@/components/CenterrizedHorizontalGrid";
 import MorseCodeQuiez from "@/components/MorseCodeQuiz";
 
-const Quiz: NextPage = () => {
+const Quiz = () => {
   return (
     <>
-      <Head>
-        <title>Morse code quiz</title>
-        <meta name="description" content="Morse code quiz" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>Morse code quiz</title>
+      <meta name="description" content="Morse code quiz" />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <Grid container spacing={{ xs: 2, md: 3 }} columns={12}>

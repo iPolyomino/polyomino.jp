@@ -1,6 +1,4 @@
 import React, { useState, useMemo } from "react";
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 import NavigationBar from "@/components/NavigationBar";
 import ContentsCard from "@/components/ContentsCard";
@@ -129,7 +127,7 @@ const NumberColorSample = styled.div`
   color: white;
 `;
 
-const Solver: NextPage = () => {
+const Solver = () => {
   const digit = 4;
   const allGuesses = useMemo(
     () => InitializeAnswerWithDuplicates(digit, 6),
@@ -155,18 +153,16 @@ const Solver: NextPage = () => {
 
   return (
     <>
-      <Head>
-        <title>Hit and Blow solver</title>
-        <meta
-          name="description"
-          content="Hit&Blow solver, This website solve hit and blow. 6 different numbers correspond to 4 digit games. This game is popularly known as Mastermind."
-        />
-        <meta
-          name="keywords"
-          content="Hit&Blow, ヒットアンドブロー, Mastermind, マスターマインド, アソビ大全"
-        />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>Hit and Blow solver</title>
+      <meta
+        name="description"
+        content="Hit&Blow solver, This website solve hit and blow. 6 different numbers correspond to 4 digit games. This game is popularly known as Mastermind."
+      />
+      <meta
+        name="keywords"
+        content="Hit&Blow, ヒットアンドブロー, Mastermind, マスターマインド, アソビ大全"
+      />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <ContentsCard>

@@ -1,6 +1,4 @@
 import React, { useState, useMemo } from "react";
-import type { NextPage } from "next";
-import Head from "next/head";
 import Grid from "@mui/material/Grid";
 import NavigationBar from "@/components/NavigationBar";
 import ContentsCard from "@/components/ContentsCard";
@@ -117,7 +115,7 @@ const selectGreedyMinimaxRecommend = (
   return best;
 };
 
-const Solver: NextPage = () => {
+const Solver = () => {
   const [digit, setDigit] = useState<number>(3);
   const allGuesses = useMemo(() => InitializeAnswer(digit), [digit]);
   const [history, setHistory] = useState<History[]>([]);
@@ -160,15 +158,13 @@ const Solver: NextPage = () => {
 
   return (
     <>
-      <Head>
-        <title>Hit and Blow solver</title>
-        <meta
-          name="description"
-          content="Hit&Blow solver, This website solve hit and blow. 10 different numbers correspond to 3 to 5 digit games."
-        />
-        <meta name="keywords" content="Hit&Blow, ヒットアンドブロー" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <title>Hit and Blow solver</title>
+      <meta
+        name="description"
+        content="Hit&Blow solver, This website solve hit and blow. 10 different numbers correspond to 3 to 5 digit games."
+      />
+      <meta name="keywords" content="Hit&Blow, ヒットアンドブロー" />
+      <link rel="icon" href="/favicon.ico" />
       <NavigationBar />
       <CenterrizedHorizontalGrid>
         <ContentsCard>
