@@ -12,7 +12,7 @@ module.exports = {
     '@testing-library/jest-dom'
   ],
   transform: {
-    '^.+\\.(ts|tsx|js|jsx)$': 'babel-jest',
+    '^.+\\.(ts|tsx|js|jsx|mjs)$': 'babel-jest',
   },
   transformIgnorePatterns: [
     '/node_modules/(?!(@react-hook|d3-delaunay|delaunator|robust-predicates)/)'
