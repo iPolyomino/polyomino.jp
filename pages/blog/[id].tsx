@@ -22,7 +22,12 @@ export const getStaticProps = async (content: GetStaticPropsContext) => {
   const html = await markdownToHTML(article);
   return {
     props: {
-      data,
+      data: {
+        title: data.title,
+        description: data.description,
+        keywords: data.keywords,
+        date: data.date,
+      },
       html,
     },
   };

@@ -23,7 +23,6 @@
     "@tsparticles/engine": "^4.6.0",
     "@tsparticles/react": "^4.6.0",
     "@tsparticles/slim": "^4.6.0",
-    "babel-plugin-superjson-next": "^0.4.5",
     "d3-delaunay": "^6.0.6",
     "gray-matter": "^4.0.3",
     "next": "16.5.0",
