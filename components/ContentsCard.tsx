@@ -10,7 +10,7 @@ interface Props {
 const ContentsCard = ({ children }: Props) => {
   return (
     <Card>
-      <Box p={2}>{children}</Box>
+      <Box sx={{ p: 2 }}>{children}</Box>
     </Card>
   );
 };

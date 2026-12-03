@@ -79,7 +79,7 @@ const HitAndBlowForm = ({
             onChange={(e) => setBlow(e.target.value)}
           />
         </Grid>
-        <Grid my={1}>
+        <Grid sx={{ my: 1 }}>
           <Button variant="contained" onClick={handleApply}>
             Apply
           </Button>
