@@ -29,8 +29,8 @@ const Home: NextPage = () => {
       <h1 style={{ display: "none" }}>Hagi</h1>
       <NavigationBar />
       <CenterrizedHorizontalGrid>
-        <Grid container justifyContent="center" alignItems="center">
-          <Box my={10}>
+        <Grid container sx={{ justifyContent: "center", alignItems: "center" }}>
+          <Box sx={{ my: 10 }}>
             <Hagi />
           </Box>
         </Grid>
@@ -40,7 +40,7 @@ const Home: NextPage = () => {
           </Grid>
           {articles.map((data: ArticleData, i) => (
             <Grid size={{ xs: 12, md: 6 }} key={i}>
-              <Article data={data} />
+              <Article data={data} eagerImage={i < 2} />
             </Grid>
           ))}
           {appendix.map((data, i) => (

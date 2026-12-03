@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer>
       <Card>
-        <Box p={2} sx={{ textAlign: "right" }}>
+        <Box sx={{ p: 2, textAlign: "right" }}>
           &copy; {new Date().getFullYear()} Hagi
         </Box>
       </Card>

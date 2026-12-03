@@ -42,7 +42,7 @@ const MorseCodeQuizMain = ({ isCorrect, index, code, clearCode }: Props) => {
             <span className={styles.code}>{encode(code)}</span>
           </Box>
         </Grid>
-        <Grid size={3} my={3}>
+        <Grid size={3} sx={{ my: 3 }}>
           <Button
             onClick={clearCode}
             color="error"

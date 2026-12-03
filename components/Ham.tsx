@@ -21,6 +21,7 @@ const Ham = () => {
         width={1024}
         height={768}
         alt="FT1XD transceiver"
+        loading="eager"
         sizes="(max-width: 600px) 100vw, 400px"
         style={{ width: "100%", maxWidth: 400, height: "auto" }}
       />
