@@ -15,11 +15,15 @@ const Background = () => {
       "#40BFB0",
     ];
 
-    setColorlist(
-      [...Array(100)].map(
-        () => colors[Math.floor(Math.random() * colors.length)],
-      ),
-    );
+    const frame = requestAnimationFrame(() => {
+      setColorlist(
+        Array.from(
+          { length: 100 },
+          () => colors[Math.floor(Math.random() * colors.length)],
+        ),
+      );
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (

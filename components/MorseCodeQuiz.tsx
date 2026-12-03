@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import useEvent from "@react-hook/event";
 
 import ContentsCard from "@/components/ContentsCard";
@@ -13,11 +13,50 @@ const MorseCodeQuiz = () => {
   const dit = ".";
   const dah = "-";
 
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    Math.floor(Math.random() * morse.length),
+  );
   const [downTime, setDownTime] = useState<number | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [code, setCode] = useState<string>("");
   const [threshold, setThreshold] = useState(150);
+
+  const clearCode = () => {
+    setIsCorrect(null);
+    setCode("");
+  };
+
+  const ditClick = () => {
+    const nextCode = code + dit;
+    if (nextCode.endsWith(dit.repeat(8))) {
+      clearCode();
+      return;
+    }
+    setCode(nextCode);
+  };
+
+  const dahClick = () => {
+    setCode(code + dah);
+  };
+
+  const answer = () => {
+    // 正誤判定
+    if (isCorrect === null) {
+      const answerCode = morse[index].code;
+      setIsCorrect(code === answerCode);
+      setCode(answerCode);
+      return;
+    }
+
+    // 新しい問題を出す。
+    clearCode();
+    let nextIndex = Math.floor(Math.random() * morse.length);
+    // 違うクイズが出るまで問題を選ぶ
+    while (nextIndex === index) {
+      nextIndex = Math.floor(Math.random() * morse.length);
+    }
+    setIndex(nextIndex);
+  };
 
   useEvent(window, "keydown", (event: KeyboardEvent) => {
     if (event.key === "Backspace" && isCorrect === null) {
@@ -44,53 +83,6 @@ const MorseCodeQuiz = () => {
       dahClick();
     }
   });
-
-  useEffect(() => {
-    // ランダムに選択されたクイズから始める
-    setIndex(Math.floor(Math.random() * morse.length));
-  }, []);
-
-  useEffect(() => {
-    if (isHH(code)) {
-      clearCode();
-    }
-  }, [code]);
-
-  const isHH = (code: string) => {
-    return code.slice(-8) === ".".repeat(8);
-  };
-
-  const clearCode = () => {
-    setIsCorrect(null);
-    setCode("");
-  };
-
-  const ditClick = () => {
-    setCode(code + dit);
-  };
-
-  const dahClick = () => {
-    setCode(code + dah);
-  };
-
-  const answer = () => {
-    // 正誤判定
-    if (isCorrect === null) {
-      const answerCode = morse[index].code;
-      setIsCorrect(code === answerCode);
-      setCode(answerCode);
-      return;
-    }
-
-    // 新しい問題を出す。
-    clearCode();
-    let nextIndex = Math.floor(Math.random() * morse.length);
-    // 違うクイズが出るまで問題を選ぶ
-    while (nextIndex === index) {
-      nextIndex = Math.floor(Math.random() * morse.length);
-    }
-    setIndex(nextIndex);
-  };
 
   return (
     <ContentsCard>
