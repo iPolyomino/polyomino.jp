@@ -1,20 +1,18 @@
 module.exports = {
-  testEnvironment: 'jsdom',
+  testEnvironment: "jsdom",
   moduleNameMapper: {
-    '^@/components/(.*)$': '<rootDir>/components/$1',
-    '^@/contents/(.*)$': '<rootDir>/contents/$1',
-    '^@/lib/(.*)$': '<rootDir>/lib/$1',
-    '^@/styles/(.*)\\.module\\.css$': 'identity-obj-proxy',
-    '^@/styles/(.*)$': '<rootDir>/styles/$1',
-    '^@/types/(.*)$': '<rootDir>/types/$1',
+    "^@/components/(.*)$": "<rootDir>/components/$1",
+    "^@/contents/(.*)$": "<rootDir>/contents/$1",
+    "^@/lib/(.*)$": "<rootDir>/lib/$1",
+    "^@/styles/(.*)\\.module\\.css$": "identity-obj-proxy",
+    "^@/styles/(.*)$": "<rootDir>/styles/$1",
+    "^@/types/(.*)$": "<rootDir>/types/$1",
   },
-  setupFilesAfterEnv: [
-    '@testing-library/jest-dom'
-  ],
+  setupFilesAfterEnv: ["@testing-library/jest-dom"],
   transform: {
-    '^.+\\.(ts|tsx|js|jsx|mjs)$': 'babel-jest',
+    "^.+\\.(ts|tsx|js|jsx|mjs)$": "babel-jest",
   },
   transformIgnorePatterns: [
-    '/node_modules/(?!(@react-hook|d3-delaunay|delaunator|robust-predicates)/)'
-  ]
+    "/node_modules/(?!(@react-hook|d3-delaunay|delaunator|robust-predicates)/)",
+  ],
 };

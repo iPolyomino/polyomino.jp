@@ -1,8 +1,7 @@
 import react from "@eslint-react/eslint-plugin";
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
-import prettierConfig from "eslint-config-prettier";
-import prettier from "eslint-plugin-prettier";
+import prettierRecommended from "eslint-plugin-prettier/recommended";
 import next from "@next/eslint-plugin-next";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
@@ -22,7 +21,6 @@ export default [
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  prettierConfig,
 
   {
     files: ["**/*.{ts,tsx,js,jsx}"],
@@ -30,7 +28,6 @@ export default [
       "@eslint-react": react,
       "react-hooks": reactHooks,
       "@next/next": next,
-      prettier,
     },
     languageOptions: {
       globals: {
@@ -54,7 +51,6 @@ export default [
       "@eslint-react/dom-no-void-elements-with-children": "error",
       ...reactHooks.configs.recommended.rules,
       ...next.configs.recommended.rules,
-      "prettier/prettier": "error",
     },
   },
 
@@ -63,8 +59,7 @@ export default [
     languageOptions: {
       globals: globals.node,
     },
-    rules: {
-      "prettier/prettier": "off",
-    },
   },
+
+  prettierRecommended,
 ];
