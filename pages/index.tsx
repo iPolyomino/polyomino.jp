@@ -40,7 +40,7 @@ const Home: NextPage = () => {
           </Grid>
           {articles.map((data: ArticleData, i) => (
             <Grid size={{ xs: 12, md: 6 }} key={i}>
-              <Article data={data} />
+              <Article data={data} eagerImage={i < 2} />
             </Grid>
           ))}
           {appendix.map((data, i) => (

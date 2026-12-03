@@ -12,27 +12,30 @@ import { ArticleData, Media, Link } from "@/types/ArticleData";
 
 interface Props {
   data: ArticleData;
+  eagerImage?: boolean;
 }
 
 const source = (filename: string) => `/images/${filename}`;
 
-const Picture = ({ media }: { media: Media }) => {
+const Picture = ({ media, eager }: { media: Media; eager: boolean }) => {
   const fallbackImage = media.jpg ?? media.png ?? media.webp;
 
   if (!fallbackImage) return null;
 
   return (
-    <CardMedia style={{ height: "min(300px, 50vw)", position: "relative" }}>
-      <picture>
-        {media.webp && <source srcSet={source(media.webp)} type="image/webp" />}
-        <Image
-          src={source(fallbackImage)}
-          alt={media.alt}
-          fill
-          sizes="(max-width: 600px) 100vw, 600px"
-          style={{ objectFit: "cover" }}
-        />
-      </picture>
+    <CardMedia
+      component="picture"
+      style={{ height: "min(300px, 50vw)", position: "relative" }}
+    >
+      {media.webp && <source srcSet={source(media.webp)} type="image/webp" />}
+      <Image
+        src={source(fallbackImage)}
+        alt={media.alt}
+        fill
+        loading={eager ? "eager" : "lazy"}
+        sizes="(max-width: 600px) 100vw, 600px"
+        style={{ objectFit: "cover" }}
+      />
     </CardMedia>
   );
 };
@@ -43,13 +46,11 @@ const Links = ({ link }: { link: Link }) => (
   </Button>
 );
 
-const Article = (props: Props) => {
-  const { data } = props;
-
+const Article = ({ data, eagerImage = false }: Props) => {
   return (
     <ContentsCard>
       <article>
-        {data.media && <Picture media={data.media} />}
+        {data.media && <Picture media={data.media} eager={eagerImage} />}
         <CardContent>
           <Typography gutterBottom variant="h5">
             {data.title}
