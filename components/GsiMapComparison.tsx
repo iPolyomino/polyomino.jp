@@ -37,6 +37,7 @@ const layers = [
 const cities = [
   { name: "札幌", lat: 43.068611, lng: 141.350778 },
   { name: "仙台", lat: 38.260278, lng: 140.882222 },
+  { name: "新潟", lat: 37.912028, lng: 139.061889 },
   { name: "東京", lat: defaultView.lat, lng: defaultView.lng },
   { name: "名古屋", lat: 35.170694, lng: 136.881637 },
   { name: "大阪", lat: 34.701889, lng: 135.494972 },
