@@ -1,6 +1,6 @@
 import type { LatLngLiteral } from "leaflet";
 import Router from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -11,6 +11,7 @@ type MapView = LatLngLiteral & { zoom: number };
 const defaultView = { lat: 35.68294, lng: 139.76778, zoom: 14 };
 const minZoom = 0;
 const maxZoom = 18;
+const crosshairStorageKey = "gsi:showCrosshair";
 
 const fields = [
   { name: "lat", label: "緯度", min: -90, max: 90, step: "any" },
@@ -71,6 +72,7 @@ function SyncMapView({
   onViewChange: (view: MapView) => void;
 }) {
   const map = useMap();
+  const syncingZoom = useRef(false);
 
   useEffect(() => {
     const { lat, lng, zoom } = view;
@@ -84,11 +86,24 @@ function SyncMapView({
       );
     }
 
-    if (!isAtView(map.getCenter())) {
-      map.setView([lat, lng], zoom, { zoom: { animate: false } });
+    function syncView() {
+      if (syncingZoom.current || isAtView(map.getCenter())) return;
+
+      syncingZoom.current = map.getZoom() !== zoom;
+      map.setView([lat, lng], zoom);
+      if (isAtView(map.getCenter())) syncingZoom.current = false;
     }
 
+    syncView();
+
     function handleMoveEnd() {
+      if (syncingZoom.current) {
+        // A newer shared view can arrive while Leaflet is still zooming.
+        syncingZoom.current = false;
+        syncView();
+        return;
+      }
+
       const center = map.getCenter();
       if (!isAtView(center)) {
         const { lat, lng } = map.wrapLatLng(center);
@@ -111,7 +126,22 @@ export default function GsiMapComparison() {
     name: keyof MapView;
     value: string;
   } | null>(null);
-  const [showCrosshair, setShowCrosshair] = useState(false);
+  const [showCrosshair, setShowCrosshair] = useState(() => {
+    try {
+      return window.localStorage.getItem(crosshairStorageKey) === "true";
+    } catch {
+      return false;
+    }
+  });
+
+  function updateCrosshair(checked: boolean) {
+    setShowCrosshair(checked);
+    try {
+      window.localStorage.setItem(crosshairStorageKey, String(checked));
+    } catch {
+      // Keep the checkbox usable when browser storage is unavailable.
+    }
+  }
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -164,7 +194,7 @@ export default function GsiMapComparison() {
           <input
             type="checkbox"
             checked={showCrosshair}
-            onChange={(event) => setShowCrosshair(event.target.checked)}
+            onChange={(event) => updateCrosshair(event.target.checked)}
           />
           十字線
         </label>
