@@ -55,3 +55,52 @@
     linear-gradient(#fff, #fff) center / 24px 4px no-repeat,
     linear-gradient(#fff, #fff) center / 4px 24px no-repeat;
 }
+
+@media (max-width: 600px) {
+  .controls {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  header.controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coordinates {
+    display: contents;
+  }
+
+  .controls label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  .coordinates input,
+  .coordinates input[name="zoom"] {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  footer.controls {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .controls button {
+    min-height: 44px;
+    padding-inline: 0;
+    font-size: 1rem;
+  }
+
+  .map :global(.leaflet-control-zoom a) {
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+  }
+}
