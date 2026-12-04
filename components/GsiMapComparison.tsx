@@ -85,7 +85,7 @@ function SyncMapView({
     }
 
     if (!isAtView(map.getCenter())) {
-      map.setView([lat, lng], zoom);
+      map.setView([lat, lng], zoom, { zoom: { animate: false } });
     }
 
     function handleMoveEnd() {
