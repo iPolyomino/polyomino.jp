@@ -1,42 +1,94 @@
 .nameLayer {
+  display: block;
   width: 80vw;
   max-width: 800px;
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
 }
 
-@keyframes css_anime {
+@media (prefers-reduced-motion: no-preference) {
+  .nameLayer [pathLength] {
+    stroke-dasharray: 1 1;
+    animation: draw 860ms cubic-bezier(0.35, 0, 0.2, 1) both;
+    animation-delay: var(--draw-delay, 0ms);
+  }
+
+  .nameLayer g > g:nth-child(1) > :nth-child(2) {
+    --draw-delay: 180ms;
+  }
+
+  .nameLayer g > g:nth-child(1) > :nth-child(3),
+  .nameLayer g > g:nth-child(2) > circle {
+    --draw-delay: 360ms;
+  }
+
+  .nameLayer g > g:nth-child(2) > .upstroke {
+    --draw-delay: 1010ms;
+  }
+
+  .nameLayer g > g:nth-child(2) > line:last-child {
+    --draw-delay: 1610ms;
+    animation-duration: 380ms;
+  }
+
+  .nameLayer g > g:nth-child(3) > circle {
+    --draw-delay: 1310ms;
+  }
+
+  .nameLayer circle[pathLength] {
+    --dash-start: -1;
+    animation-duration: 640ms;
+  }
+
+  .nameLayer .upstroke {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+
+  /* Allow time to fall back over the ink before revealing the lower stroke. */
+  .nameLayer g > g:nth-child(2) > line:last-child,
+  .nameLayer path {
+    animation-timing-function: cubic-bezier(0.33, 0.18, 0.67, 0.51);
+  }
+
+  .nameLayer g > g:nth-child(3) > .upstroke {
+    --draw-delay: 1960ms;
+  }
+
+  .nameLayer path {
+    --draw-delay: 2560ms;
+    --dash-start: -1;
+    animation-duration: 730ms;
+  }
+
+  .nameLayer g > g:nth-child(4) > line {
+    --draw-delay: 2760ms;
+  }
+
+  .dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dot-in 530ms ease-out 3260ms both;
+  }
+}
+
+@keyframes draw {
   from {
-    stroke-dashoffset: 1000;
+    stroke-dashoffset: var(--dash-start, 1);
   }
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes reverse_css_anime {
-  from {
-    stroke-dashoffset: 1000;
+@keyframes dot-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.45);
   }
-  to {
-    stroke-dashoffset: 2000;
+  68% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.14);
   }
-}
-
-.stroke {
-  animation: css_anime 3s linear normal;
-  animation-fill-mode: forwards;
-  animation-iteration-count: 1;
-  -webkit-animation: css_anime 3s linear normal;
-  -webkit-animation-fill-mode: forwards;
-  -webkit-animation-iteration-count: 1;
-}
-
-.reverseStroke {
-  animation: reverse_css_anime 3s linear normal;
-  animation-fill-mode: forwards;
-  animation-iteration-count: 1;
-  -webkit-animation: reverse_css_anime 3s linear normal;
-  -webkit-animation-fill-mode: forwards;
-  -webkit-animation-iteration-count: 1;
+  100% {
+    transform: translateY(0) scale(1);
+  }
 }

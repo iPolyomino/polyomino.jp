@@ -15,46 +15,54 @@ const Hagi = () => {
         className={styles.nameLayer}
       >
         <g fill="none" strokeWidth="50">
-          <g stroke="#66aedf" className={styles.stroke}>
-            <line x1="330.9" y1="127.5" x2="330.9" y2="727.5"></line>
-            <line x1="305.9" y1="427.5" x2="630.9" y2="427.5"></line>
-            <line x1="630.9" y1="127.5" x2="630.9" y2="727.5"></line>
+          <g stroke="#66aedf">
+            <line pathLength="1" x1="330.9" y1="127.5" x2="330.9" y2="727.5" />
+            <line pathLength="1" x1="305.9" y1="427.5" x2="630.9" y2="427.5" />
+            <line pathLength="1" x1="630.9" y1="127.5" x2="630.9" y2="727.5" />
           </g>
           <g stroke="#dda748">
+            <circle pathLength="1" cx="905" cy="577.5" r="125" />
             <line
-              className={styles.stroke}
+              className={styles.upstroke}
+              pathLength="1"
               x1="1030.9"
-              y1="427.5"
+              y1="577.5"
+              x2="1030.9"
+              y2="427.5"
+            />
+            <line
+              pathLength="1"
+              x1="1030.9"
+              y1="577.5"
               x2="1030.9"
               y2="727.5"
-            ></line>
-            <circle
-              className={styles.reverseStroke}
-              cx="905"
-              cy="577.5"
-              r="125"
-            ></circle>
+            />
           </g>
-          <g stroke="#cd8087" className={styles.reverseStroke}>
-            <circle cx="1305" cy="577.5" r="125"></circle>
-            <path d="M1180.9,827.5c0,69,56,125,125,125c69,0,125-56,125-125v-400"></path>
+          <g stroke="#cd8087">
+            <circle pathLength="1" cx="1305" cy="577.5" r="125" />
+            <line
+              className={styles.upstroke}
+              pathLength="1"
+              x1="1430.9"
+              y1="577.5"
+              x2="1430.9"
+              y2="427.5"
+            />
+            <path
+              pathLength="1"
+              d="M1180.9,827.5c0,69,56,125,125,125c69,0,125-56,125-125v-250"
+            />
           </g>
           <g stroke="#c0cd32">
             <circle
-              className={styles.reverseStroke}
+              className={styles.dot}
               cx="1585"
               cy="332.5"
               r="30"
               strokeWidth="0"
               fill="#c0cd32"
-            ></circle>
-            <line
-              className={styles.stroke}
-              x1="1585"
-              y1="427.5"
-              x2="1585"
-              y2="727.5"
-            ></line>
+            />
+            <line pathLength="1" x1="1585" y1="427.5" x2="1585" y2="727.5" />
           </g>
         </g>
       </svg>
