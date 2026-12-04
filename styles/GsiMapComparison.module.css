@@ -1,0 +1,57 @@
+.comparison {
+  display: grid;
+  grid-template-rows: auto minmax(20rem, 1fr) auto;
+  min-height: 100dvh;
+  background: white;
+}
+
+.controls,
+.coordinates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.controls {
+  padding: 0.5rem;
+}
+
+.coordinates input {
+  width: 7rem;
+  margin-inline-start: 0.25rem;
+}
+
+.coordinates input[name="zoom"] {
+  width: 3.5rem;
+}
+
+.maps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  isolation: isolate;
+}
+
+.map {
+  min-width: 0;
+  min-height: 0;
+}
+
+.crosshair .map::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 800;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    linear-gradient(#222, #222) center / 22px 2px no-repeat,
+    linear-gradient(#222, #222) center / 2px 22px no-repeat,
+    linear-gradient(#fff, #fff) center / 24px 4px no-repeat,
+    linear-gradient(#fff, #fff) center / 4px 24px no-repeat;
+}

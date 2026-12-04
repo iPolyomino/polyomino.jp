@@ -221,7 +221,7 @@
     {
       "media": {
         "webp": "gsi.webp",
-        "jpg": "gsi.jpp",
+        "jpg": "gsi.jpg",
         "alt": "複数の地図を閲覧できるウェブサイトのスクリーンショット"
       },
       "title": "複数地図同時閲覧ツール",
@@ -230,7 +230,7 @@
         "links": [
           {
             "name": "複数地図同時閲覧ツール",
-            "url": "https://gsi.polyomino.jp/"
+            "url": "/gsi"
           },
           {
             "name": "ソースコード",
