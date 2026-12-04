@@ -63,6 +63,7 @@ URLは `https://polyomino.jp` からの相対パス。
 | `/support/chronica-usage` | `ja` |
 | `/hobby` | `en` |
 | `/dtnsim` | `en` |
+| `/gsi` | `ja` |
 | `/hit-and-blow/asobi` | `en` |
 | `/hit-and-blow/solver` | `en` |
 | `/morse` | `en` |
