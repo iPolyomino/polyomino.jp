@@ -1,41 +1,14 @@
-# About Hagi
+# Hagiについて
 
-I have joined the Mathematical Sciences Club when I was a high school student. This Club main activity is researching mathematics and submit papers to the society.
+ソフトウェアエンジニアとして、Webサービスの設計・開発・運用に携わっています。また、Polyomino（ポリオミノ）という屋号で、スマートフォンアプリやWebサービスの開発・運営を行っています。
 
-I often heard the words, "Can high school students do math research?" "Only you are special" and "We can not." However, my teacher used to say such words as "If high school students have creative ideas and computers, even high school students can discover new things."
+高校時代に数学の研究やプログラミングに取り組んだことをきっかけに、コンピュータとインターネットに興味を持ちました。特に、デバイスやOSを問わず情報を共有できるWorld Wide Webの仕組みに魅力を感じています。
 
-I created a website and an iOS application to convey this fact to many people. In particular, the creation of a website has triggered a major change in my mind. I was moved that we can see the same contents on any device.
+大学・大学院では、大規模ネットワーク、情報指向ネットワーク、分散アルゴリズムに関する研究に取り組みました。また、プログラミング教育に関する研究や、高校・大学での教育活動にも携わってきました。
 
-In the university, I was involved in the development of interactive projection mapping. Interactive projection mapping is the part of projection mapping in which the projected image changes by audience operation. I was made this application by using web technology. In this time, I encounter the problem of large-scale networking. Communication by many people causes delays due to congestion. Then I get interested in large-scale networking. In the master's thesis, I studied large-scale networking.
+現在は、バックエンドからフロントエンド、インフラストラクチャまで幅広い技術領域に関心を持ち、ソフトウェアの開発に取り組んでいます。
 
-I got a job at Yahoo Japan Corporation, which has one of the largest networks in Japan and offers a variety of services. I strive to build efficient and scalable systems while continuously learning and adapting to new challenges.
-
-# My Keywords
-
-- World Wide Web
-- Free Software
-- Large-Scale Networking
-
-# Membership of Academic Societies
-
-- 2020 - 2021, The Japan Society of Technology Education(JSTE). Member.
-- 2019 - 2023, IEEE. Member.
-- 2019 - 2022, The Institute of Electronics, Information and Communication Engineers(IEICE). Member.
-- 2016 - 2018, Information Processing Society of Japan(IPSJ). Junior Member.
-
-# My favorite programming languages
-
-- JavaScript
-- Python
-- Go
-- Rust
-
-# My skills
-
-- Front-end web development
-- Spring Boot application development
-- iOS, Android programming
-- Server side settings and Low-level system understanding
+自由ソフトウェア（Free Software）の理念を支持し、オープンな技術、標準規格、相互運用性を大切にしています。特定の製品やサービスに過度に依存せず、セキュリティ、プライバシー、長期的な保守性を考慮したシステムづくりを心がけています。
 
 # 資格など
 
