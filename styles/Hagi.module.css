@@ -5,32 +5,52 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .nameLayer {
+    --first-letter-gap: 360ms;
+    --default-draw-duration: 860ms;
+    --g-final-stroke-delay: 1250ms;
+    --g-final-stroke-duration: 730ms;
+    --last-letter-gap: calc(
+      var(--g-final-stroke-delay) + var(--g-final-stroke-duration) -
+        var(--default-draw-duration)
+    );
+    --middle-letter-gap: calc((var(--first-letter-gap) + var(--last-letter-gap)) / 2);
+    --g-start: calc(var(--first-letter-gap) + var(--middle-letter-gap));
+  }
+
+  .nameLayer g > g:nth-child(2) {
+    --letter-start: var(--first-letter-gap);
+  }
+
+  .nameLayer g > g:nth-child(3) {
+    --letter-start: var(--g-start);
+  }
+
+  .nameLayer g > g:nth-child(4) {
+    --letter-start: calc(var(--g-start) + var(--last-letter-gap));
+  }
+
   .nameLayer [pathLength] {
     stroke-dasharray: 1 1;
-    animation: draw 860ms cubic-bezier(0.35, 0, 0.2, 1) both;
-    animation-delay: var(--draw-delay, 0ms);
+    animation: draw var(--default-draw-duration) cubic-bezier(0.35, 0, 0.2, 1) both;
+    animation-delay: calc(var(--letter-start, 0ms) + var(--draw-delay, 0ms));
   }
 
   .nameLayer g > g:nth-child(1) > :nth-child(2) {
     --draw-delay: 180ms;
   }
 
-  .nameLayer g > g:nth-child(1) > :nth-child(3),
-  .nameLayer g > g:nth-child(2) > circle {
+  .nameLayer g > g:nth-child(1) > :nth-child(3) {
     --draw-delay: 360ms;
   }
 
-  .nameLayer g > g:nth-child(2) > .upstroke {
-    --draw-delay: 1000ms;
+  .nameLayer .upstroke {
+    --draw-delay: 640ms;
   }
 
   .nameLayer g > g:nth-child(2) > line:last-child {
-    --draw-delay: 1610ms;
+    --draw-delay: 1250ms;
     animation-duration: 380ms;
-  }
-
-  .nameLayer g > g:nth-child(3) > circle {
-    --draw-delay: 1310ms;
   }
 
   .nameLayer circle[pathLength] {
@@ -51,24 +71,16 @@
     animation-timing-function: cubic-bezier(0.33, 0.18, 0.67, 0.51);
   }
 
-  .nameLayer g > g:nth-child(3) > .upstroke {
-    --draw-delay: 1950ms;
-  }
-
   .nameLayer path {
-    --draw-delay: 2560ms;
+    --draw-delay: var(--g-final-stroke-delay);
     --dash-start: -1;
-    animation-duration: 730ms;
-  }
-
-  .nameLayer g > g:nth-child(4) > line {
-    --draw-delay: 2760ms;
+    animation-duration: var(--g-final-stroke-duration);
   }
 
   .dot {
     transform-box: fill-box;
     transform-origin: center;
-    animation: dot-in 530ms ease-out 3260ms both;
+    animation: dot-in 530ms ease-out calc(var(--letter-start) + 500ms) both;
   }
 }
 
