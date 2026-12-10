@@ -46,7 +46,7 @@ GoogleおよびAppleが処理する情報の保存期間や削除方法につい
 本ポリシーや利用者情報の取り扱いに関するお問い合わせは、以下へご連絡ください。
 
 開発者：Polyomino  
-連絡先：macbookpromacbookpromacbookpro@gmail.com
+連絡先：hagi@polyomino.jp
 
 お問い合わせの際に提供された情報は、お問い合わせへの対応に使用します。
 

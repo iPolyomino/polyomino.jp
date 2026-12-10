@@ -46,7 +46,7 @@ Polyomino（以下简称“开发者”）按照本政策处理 iOS App“TRPG D
 如对本政策或您的信息处理方式有任何疑问，请联系：
 
 开发者：Polyomino  
-联系邮箱：macbookpromacbookpromacbookpro@gmail.com
+联系邮箱：hagi@polyomino.jp
 
 您联系开发者时提供的信息将用于回复您的咨询。
 

@@ -46,7 +46,7 @@ Google 또는 Apple이 처리하는 정보의 보관 기간과 삭제 방법은 
 이 방침 또는 이용자 정보 처리에 관한 문의는 아래로 보내 주세요.
 
 개발자: Polyomino  
-연락처: macbookpromacbookpromacbookpro@gmail.com
+연락처: hagi@polyomino.jp
 
 문의 시 제공한 정보는 해당 문의에 답변하는 데 사용됩니다.
 

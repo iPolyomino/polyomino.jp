@@ -433,9 +433,7 @@ const ChronicaUsage = () => {
         </p>
 
         <address>
-          <a href="mailto:macbookpromacbookpromacbookpro@gmail.com">
-            macbookpromacbookpromacbookpro@gmail.com
-          </a>
+          <a href="mailto:hagi@polyomino.jp">hagi@polyomino.jp</a>
         </address>
 
         <h3>不具合についてお問い合わせいただく場合</h3>

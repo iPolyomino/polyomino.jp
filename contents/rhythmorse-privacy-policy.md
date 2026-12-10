@@ -63,5 +63,5 @@ We may update this Privacy Policy when the app or its data practices change. We 
 For questions about this Privacy Policy or privacy requests, contact:
 
 - Developer: Polyomino
-- Email: macbookpromacbookpromacbookpro@gmail.com
+- Email: hagi@polyomino.jp
 - Support page: [Rhythmorse support](https://polyomino.jp/support/rhythmorse)

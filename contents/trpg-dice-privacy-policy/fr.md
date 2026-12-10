@@ -46,7 +46,7 @@ Pour connaître les durées de conservation et les possibilités de suppression 
 Pour toute question concernant cette politique ou le traitement de vos informations, contactez :
 
 Développeur : Polyomino  
-Contact : macbookpromacbookpromacbookpro@gmail.com
+Contact : hagi@polyomino.jp
 
 Les informations que vous fournissez lors de votre prise de contact servent à répondre à votre demande.
 

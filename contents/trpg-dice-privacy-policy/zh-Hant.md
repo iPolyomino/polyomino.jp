@@ -46,7 +46,7 @@ Polyomino（以下稱「開發者」）依照本政策處理 iOS App「TRPG DICE
 如對本政策或您的資訊處理方式有任何疑問，請聯絡：
 
 開發者：Polyomino  
-聯絡信箱：macbookpromacbookpromacbookpro@gmail.com
+聯絡信箱：hagi@polyomino.jp
 
 您聯絡開發者時提供的資訊，將用於回覆您的詢問。
 

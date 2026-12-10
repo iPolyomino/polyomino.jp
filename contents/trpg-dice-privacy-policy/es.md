@@ -46,7 +46,7 @@ Consulta las políticas de Google y Apple para conocer los plazos de conservaci�
 Si tienes preguntas sobre esta política o sobre el tratamiento de tu información, contacta con:
 
 Desarrollador: Polyomino  
-Contacto: macbookpromacbookpromacbookpro@gmail.com
+Contacto: hagi@polyomino.jp
 
 La información que facilites al contactar se utilizará para responder a tu consulta.
 

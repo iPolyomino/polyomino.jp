@@ -46,7 +46,7 @@ Aufbewahrungsfristen und Löschmöglichkeiten für Daten, die Google oder Apple 
 Bei Fragen zu dieser Datenschutzerklärung oder zum Umgang mit deinen Informationen wende dich bitte an:
 
 Entwickler: Polyomino  
-Kontakt: macbookpromacbookpromacbookpro@gmail.com
+Kontakt: hagi@polyomino.jp
 
 Informationen, die du bei der Kontaktaufnahme übermittelst, werden zur Beantwortung deiner Anfrage verwendet.
 
