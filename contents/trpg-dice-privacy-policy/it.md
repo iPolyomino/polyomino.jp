@@ -46,7 +46,7 @@ Per i periodi di conservazione e le opzioni di eliminazione delle informazioni t
 Per domande su questa informativa o sul trattamento delle tue informazioni, contatta:
 
 Sviluppatore: Polyomino  
-Contatto: hagi@polyomino.jp
+Contatto: contact@polyomino.jp
 
 Le informazioni fornite al momento del contatto saranno utilizzate per rispondere alla tua richiesta.
 

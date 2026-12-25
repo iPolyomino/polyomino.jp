@@ -46,7 +46,7 @@ For retention periods and deletion options relating to information processed by 
 For questions about this Privacy Policy or the handling of your information, please contact:
 
 Developer: Polyomino  
-Contact: hagi@polyomino.jp
+Contact: contact@polyomino.jp
 
 Information you provide when contacting the Developer will be used to respond to your inquiry.
 

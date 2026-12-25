@@ -272,7 +272,7 @@ const ChronicaUsage = () => {
         </p>
 
         <address>
-          <a href="mailto:hagi@polyomino.jp">hagi@polyomino.jp</a>
+          <a href="mailto:contact@polyomino.jp">contact@polyomino.jp</a>
         </address>
 
         <h3>不具合についてお問い合わせいただく場合</h3>
